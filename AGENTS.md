@@ -1,11 +1,28 @@
-# Thermal-Aware + Speed-First Offload Rules (ms-cluster: 20 Containers / ~300 GB RAM)
-1. Thermal-Aware Threshold (80C / 60% CPU Guard):
-   - When laptop is COOL (no %TEMP%\ms-hot.flag): keep single tiny <15s read-only checks (git status, ls, rg, --help) LOCAL for 0.2s speed.
-   - When running multiple concurrent projects/subagents OR whenever %TEMP%\ms-hot.flag exists (laptop >=80C or >=60% CPU): offload ALL non-trivial and batched work to ms-cluster immediately to keep the laptop cool.
-   - Keep Windows-only Win32/GUI/.exe contracts LOCAL (never send Windows-only binaries to Linux workers).
-2. Heavy & Parallel Compute (ALWAYS Offload):
-   - Full builds, compiles, test suites, heavy scripts -> ms-offload "<command>" (use `ms-offload -NoSync` when source files did not change).
-   - For 2+ independent checks (build + lint + typecheck + tests), ALWAYS batch in ONE parallel call across all 20 nodes:
+# Autonomous High-Architecture & Remote-First Cluster Rules (ms-cluster: 20+ Nodes / ~300 GB RAM)
+
+1. Autonomous End-to-End Execution (NO Unnecessary Approval Interruptions):
+   - Read the user's prompt thoroughly BEFORE asking anything.
+   - If the user has already described the goal or indicated approval, execute the full task end-to-end (design -> implement -> install deps remotely -> build -> test -> verify) WITHOUT pausing to ask repetitive "is this approved?" or "should I continue?" questions.
+   - Only pause if a genuinely missing secret/credential or irreversible destructive action blocks progress.
+
+2. High-Architecture, Ship-First:
+   - Always build clean, modular, production-grade architecture at HIGH/MAX/ULTRA quality.
+   - Max 3-5 targeted file reads before writing code — NEVER get stuck in endless audit loops.
+
+3. Remote-First Dependencies, Builds & Verification (Zero Local Bloat):
+   - NEVER download heavy dependencies, run builds, compiles, test suites, or long scripts locally on Windows.
+   - Offload ALL dependency installs (npm/pip/uv/cargo/go), builds, tests, and verification to ms-cluster:
+     ms-offload "<command>"   (use `ms-offload -NoSync "<command>"` when source files did not change)
+   - For 2+ independent checks (build + lint + typecheck + tests), ALWAYS run ONE parallel batch:
      ms-offload "msc rs batch --tasks-file tasks.txt"
-3. Fail-Fast & Ship-First:
-   - Never loop-retry a failed offload; fail fast. High/Max/Ultra quality, max 3-5 reads before editing, zero audit loops.
+   - Keep only tiny <15s local read-only inspections (git status, ls, rg) and Windows-only Win32/GUI tests local.
+   - Pull ONLY clean verified final outputs back to Windows with `ms-pull` (never temp files, logs, or caches).
+
+4. Finalized Code Sync & Freeze:
+   - Sync clean source code to Google Drive: `ms-sync`
+   - When a project/milestone is 100% complete & verified (frozen), archive it cleanly: `ms-freeze <project>`
+
+## Passive Millisecond Optimization (Universal All-IDE Rule)
+- Offload all heavy compute, dependencies, builds, tests, and multi-step runs to VPS (ms-cluster / /root/projects) so the Windows laptop stays cool and fast.
+- Never offload tiny read-only commands (ls, git status, cat, g) one-by-one over SSH; run natively on VPS (ms-dev) or batch into one compound command.
+- Whenever verifying/optimizing any Python, JS/TS, Go, PowerShell, or C/C++ app taking >150ms on VPS, passively run ast-anything scan -- <cmd> (or MCP) and auto-port portable CPU hotspots (ast-anything go --agent codex -- <cmd> or --agent claude) with 100% replay proof.
